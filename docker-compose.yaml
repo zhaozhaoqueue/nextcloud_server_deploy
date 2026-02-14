@@ -1,0 +1,23 @@
+volumes:
+  nextcloud:
+
+services:
+  app:
+    image: nextcloud:latest
+    restart: always
+    ports:
+      - 8080:80
+    volumes:
+      - nextcloud:/var/www/html
+    environment:
+      POSTGRES_DB: nextcloud
+      POSTGRES_USER: nextcloud
+      POSTGRES_PASSWORD: nextcloud
+      POSTGRES_HOST: host.docker.internal
+      APACHE_DISABLE_REWRITE_IP: 1
+      TRUSTED_PROXIES: "172.17.0.1 127.0.0.1"
+      OVERWRITEPROTOCOL: https
+      OVERWRITEHOST: media.weloverhea.cloud
+      OVERWRITECLIURL: https://media.weloverhea.cloud
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
